@@ -61,6 +61,10 @@ def main():
     print(f"Fetching signals (history from {hs}):")
     vix = step("VIX", lambda: fetch_vix(pre), warnings)
     spx = step("S&P 500 index", lambda: fetch_spx(pre), warnings)
+    # Yahoo sometimes returns VIX rows on US market holidays (e.g. Thanksgiving 2026).
+    # Keep VIX only on days the S&P 500 traded, so "last 5 days" means 5 trading days.
+    if vix is not None and spx is not None and len(spx):
+        vix = vix[vix.index.isin(spx.index) | (vix.index > spx.index[-1])]
     fng = step("CNN Fear & Greed", lambda: fetch_fear_greed(DATA / "cache_fear_greed.json",
                                                              DATA / "fng_archive_2011_2023.csv"), warnings)
     br = step("S&P 500 breadth (~500 tickers)", lambda: fetch_breadth(DATA / "cache_sp500_tickers.json", hs), warnings)
@@ -87,7 +91,7 @@ def main():
         pts, spike = score_vix(sc["vix"], v_close, v_high)
         signals["vix"] = dict(value=v_close, points=pts, spike=spike, recent_high=v_high,
                               as_of=vix.index[-1].date().isoformat(),
-                              detail=f"{lb}-day high {v_high:.1f}" + (" — SPIKE!" if spike else ""))
+                              detail=f"{lb}-trading-day high {v_high:.1f}" + (" — SPIKE!" if spike else ""))
     else:
         signals["vix"] = dict(value=None, points=0)
 

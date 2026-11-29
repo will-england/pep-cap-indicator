@@ -1,27 +1,30 @@
-/* Pep Capital Terminal: "Midnight Wire" theme. Navy, blue header strips, amber values. */
+/* Pep Capital Terminal: "Neon Degen" theme. Midnight navy, violet header strips,
+   hot-pink accents, glowing cyan numbers and lines. (Variable names are kept from the
+   earlier amber theme: --amber is the accent slot, now hot pink.) */
 :root {
   color-scheme: dark;
-  --bg: #06101d;
-  --surface: #0b1a2c;      /* panels */
-  --surface-2: #0f2742;    /* buttons, chips */
-  --head: #12355b;         /* panel header strips */
-  --bar: #0a2340;          /* command bar */
-  --amber: #ffb000;        /* accent + key values */
-  --line: #173252;         /* panel borders */
-  --row: #10243c;          /* table row rules */
-  --text: #e8f0fb;
-  --text-2: #7f95b2;
-  --th: #7fb3ff;           /* column headers */
-  --grid: #12263f;
-  --series: #ffb000;
-  --zone: rgba(255, 93, 93, 0.10);
-  --heat-0: #56708f;
-  --heat-1: #ffd166;
-  --heat-2: #ff9f1c;
-  --heat-3: #ff5d5d;
-  --track: #173252;
-  --good: #3ddc97;
-  --bad: #ff5d5d;
+  --bg: #0a0e27;
+  --surface: #111639;      /* panels */
+  --surface-2: #1a2052;    /* buttons, chips */
+  --head: #1d1650;         /* panel header strips */
+  --bar: #0d1133;          /* command bar fallback */
+  --amber: #ff3ea5;        /* accent: hot pink */
+  --value: #22e4ff;        /* big numbers: cyan */
+  --line: #2a2f6b;         /* panel borders */
+  --row: #1a1f4d;          /* table row rules */
+  --text: #eef0ff;
+  --text-2: #8f95c9;
+  --th: #b18cff;           /* column headers: violet */
+  --grid: #1b2150;
+  --series: #22e4ff;       /* chart lines: cyan */
+  --zone: rgba(255, 62, 165, 0.10);
+  --heat-0: #4b5290;       /* Touch Grass */
+  --heat-1: #22e4ff;       /* Pep Talk */
+  --heat-2: #a55bff;       /* Pep Rally */
+  --heat-3: #ff3ea5;       /* BACK UP THE TRUCK */
+  --track: #232a5c;
+  --good: #2dffb3;
+  --bad: #ff5a7a;
   --sans: "IBM Plex Sans", system-ui, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Consolas, Menlo, monospace;
 }
@@ -203,3 +206,34 @@ td.sector { color: var(--text-2); font-size: 12px; }
   .status span:not(:first-child):not(:last-child) { display: none; }
   html { scroll-padding-top: 110px; }
 }
+
+/* ---------- Neon Degen accents (override the base rules above) ---------- */
+body { background: radial-gradient(1200px 600px at 80% -10%, rgba(165, 91, 255, .18), transparent 60%), var(--bg); background-attachment: fixed; }
+
+.cmd { background: linear-gradient(90deg, #ff3ea5, #a55bff 55%, #5b5bff); color: #fff; border-bottom: 0; }
+.cmd .go { background: var(--bg); color: var(--value); }
+.live::before { color: var(--good); }
+.fkeys a:hover, .fkeys a:focus-visible { color: var(--bg); }
+.seg button[aria-pressed="true"], .chips button[aria-pressed="true"] { color: var(--bg); box-shadow: 0 0 12px rgba(255, 62, 165, .55); }
+.tape { background: var(--bar); }
+
+.panel { box-shadow: 0 0 0 1px rgba(165, 91, 255, .08), 0 8px 28px rgba(0, 0, 0, .35); }
+.panel h2 { background: linear-gradient(90deg, #2a1d6e, #1a1d55); border-left: 3px solid var(--amber); }
+.panel h2 small { color: #c9b8ff; }
+.panel h2 .pips i { background: #3a3f86; }
+
+.total #total, .sig .value { color: var(--value); text-shadow: 0 0 14px rgba(34, 228, 255, .55); }
+.tier { text-shadow: 0 0 16px currentColor; }
+.chips button b, .tip b { color: var(--series); }
+.meter i.on { box-shadow: 0 0 10px var(--c); }
+.hit, .rule.hit, .badge, .pick-head .pill, .ladder span.on { color: var(--bg); }
+
+.chart .line { filter: drop-shadow(0 0 3px rgba(34, 228, 255, .8)); }
+.chart .thresh { stroke: #6a4bd1; }
+.chart .dot { stroke: var(--series); }
+.tip { border-color: var(--amber); }
+
+tr:hover td { background: #171d48; }
+.tile { background: var(--bar); }
+.dbar .nearband { background: rgba(165, 91, 255, .16); }
+.status b { color: var(--series); }

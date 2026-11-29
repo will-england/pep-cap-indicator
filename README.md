@@ -48,7 +48,7 @@ Our hand-picked watchlist (the `watchlist` in `config.yaml`).
 
 ## Dashboard tour
 
-The page is laid out like a trading terminal ("Midnight Wire" theme): navy panels with blue header strips, amber values, IBM Plex Sans for labels and IBM Plex Mono for numbers.
+The page is laid out like a trading terminal ("Neon Degen" theme): midnight-navy panels with violet header strips, hot-pink accents, glowing cyan numbers and chart lines, IBM Plex Sans for labels and IBM Plex Mono for numbers. Tier colors run gray-blue (Touch Grass) → cyan (Pep Talk) → violet (Pep Rally) → hot pink (BACK UP THE TRUCK).
 
 **Top bar**
 - **Command bar** with a live New York clock.

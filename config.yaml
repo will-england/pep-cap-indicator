@@ -19,7 +19,7 @@ signals:
       - { points: 3, min: 40 }
       - { points: 2, min: 30 }
       - { points: 1, min: 25 }
-    spike:                       # an intraday spike above `level` within the lookback scores max points
+    spike:                       # an intraday high at or above `level` within the last N trading days scores max points
       level: 40
       lookback_days: 5
       points: 3
