@@ -353,12 +353,15 @@
   function renderPick() {
     if (pinned == null || !H.dates) return;
     const i = pinned, last = H.dates.length - 1, sc = H.score[i], t = tierFor(sc);
-    const cols = FWD.map(([l]) => `${l} LATER`).concat(["TO TODAY", "WORST DIP NEXT 1Y"]);
+    const cols = FWD.map(([l]) => `${l} LATER`).concat(["TO TODAY", "PER YEAR TO TODAY", "WORST DIP NEXT 1Y"]);
+    // years held from the picked day to the latest day; annualizing under a year would overstate short moves
+    const yrs = (parseDate(H.dates[last]) - parseDate(H.dates[i])) / (365.25 * 864e5);
     // one row per index, so SPY and QQQ can be compared for the same day; the toggled one is highlighted
     const rows = IDX_KEYS.map((key) => {
       const a = pxAt(i, key);
-      const rs = FWD.map(([, k]) => fwdRet(i, k, key))
-        .concat([i < last && a != null && pxAt(last, key) != null ? pxAt(last, key) / a - 1 : null, worstDip(i, key)]);
+      const tot = i < last && a != null && pxAt(last, key) != null ? pxAt(last, key) / a - 1 : null;
+      const ann = tot != null && yrs >= 1 ? Math.pow(1 + tot, 1 / yrs) - 1 : null;
+      const rs = FWD.map(([, k]) => fwdRet(i, k, key)).concat([tot, ann, worstDip(i, key)]);
       return `<tr class="${key === ix ? "sel" : ""}"><td class="lbl-cell">${INDEX[key].name} <span class="etf">${INDEX[key].etf}</span></td>
         <td class="num">${a != null ? fmtNum(a, 0) : "—"}</td>
         ${rs.map((r) => `<td class="num ${cls(r)}">${pct(r)}</td>`).join("")}</tr>`;
@@ -368,7 +371,7 @@
         <span class="pill" style="--c:${tierColor(t)}">SCORE ${sc} · ${esc(tierLabel(t))}</span></div>
       <div class="table-wrap"><table class="pick-table"><thead><tr><th>INDEX <span class="dim">(ETF)</span></th><th class="num">LEVEL</th>
         ${cols.map((c) => `<th class="num">${c}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
-      <p class="note">Click any day on the score or index chart to pick a different date. Index price returns, no dividends (the ETFs also pay dividends and charge small fees). "—" means not enough time has passed yet.</p>`;
+      <p class="note">Click any day on the score or index chart to pick a different date. Index price returns, no dividends (the ETFs also pay dividends and charge small fees). "Per year" is the compound annual return from that day to today, shown once at least a year has passed. "—" means not enough time has passed yet.</p>`;
   }
 
   // ---------- 05 returns breakdown ----------
