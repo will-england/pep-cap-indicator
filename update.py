@@ -14,7 +14,7 @@ import yaml
 
 from pep.breadth import fetch_breadth
 from pep.fear_greed import fetch_fear_greed
-from pep.market import fetch_spx, fetch_vix
+from pep.market import fetch_ndx, fetch_spx, fetch_vix, ma_distance
 from pep.score import match_level, score_vix, tier_for
 from pep.sectors import get_sectors
 from pep.wma200 import fetch_wma
@@ -57,10 +57,15 @@ def main():
     hist_start = pd.Timestamp(str(cfg.get("history_start", "2021-01-04")))
     hs = hist_start.date().isoformat()
     pre = (hist_start - pd.Timedelta(days=30)).date().isoformat()
+    ma_cfg = cfg.get("index_ma", {})
+    ma_window, ma_near = int(ma_cfg.get("window", 200)), float(ma_cfg.get("near_pct", 3))
+    # index levels need ~200 trading days of warm-up so the 200-day MA exists from day one
+    ma_pre = (hist_start - pd.Timedelta(days=int(ma_window * 1.6))).date().isoformat()
 
     print(f"Fetching signals (history from {hs}):")
     vix = step("VIX", lambda: fetch_vix(pre), warnings)
-    spx = step("S&P 500 index", lambda: fetch_spx(pre), warnings)
+    spx = step("S&P 500 index", lambda: fetch_spx(ma_pre), warnings)
+    ndx = step("Nasdaq 100 index", lambda: fetch_ndx(ma_pre), warnings)
     # Yahoo sometimes returns VIX rows on US market holidays (e.g. Thanksgiving 2026).
     # Keep VIX only on days the S&P 500 traded, so "last 5 days" means 5 trading days.
     if vix is not None and spx is not None and len(spx):
@@ -125,6 +130,19 @@ def main():
     signals["vix"]["spike_rule"] = sc["vix"]["spike"]
 
     total = sum(s["points"] for s in signals.values())
+
+    # ---------- context: index vs its 200-day MA (shown, NOT scored) ----------
+    def ma_status(d):
+        return None if d is None else "below" if d < 0 else "at" if d <= ma_near else "above"
+
+    index_ma, dists = {}, {}
+    for key, name, etf, series in [("spx", "S&P 500", "SPY", spx), ("ndx", "Nasdaq 100", "QQQ", ndx)]:
+        if series is None or len(series) < ma_window:
+            continue
+        dists[key] = ma_distance(series, ma_window)
+        d = float(dists[key].iloc[-1])
+        index_ma[key] = dict(name=name, etf=etf, value=d, status=ma_status(d), price=float(series.iloc[-1]),
+                             ma=float(series.iloc[-1] / (1 + d / 100)), as_of=series.index[-1].date().isoformat())
     tier = tier_for(cfg["tiers"], total)
 
     # ---------- daily score history ----------
@@ -143,6 +161,9 @@ def main():
         else:
             h["wma"] = h["wma_n"] = None
         h["spx"] = spx.reindex(idx, method="ffill") if spx is not None else None
+        h["ndx"] = ndx.reindex(idx, method="ffill") if ndx is not None else None
+        for key in ["spx", "ndx"]:
+            h[f"{key}_d200"] = dists[key].reindex(idx, method="ffill") if key in dists else None
 
         nn = lambda v: None if pd.isna(v) else v
 
@@ -161,7 +182,7 @@ def main():
             h.iloc[-1, h.columns.get_loc(f"pts_{k}")] = signals[k]["points"]
         h["score"] = h[pts_cols].sum(axis=1)
         hist = {"dates": [d.date().isoformat() for d in h.index]}
-        for col in ["score", "vix", "fng", "breadth", "wma", "spx"]:
+        for col in ["score", "vix", "fng", "breadth", "wma", "spx", "ndx", "spx_d200", "ndx_d200"]:
             hist[col] = [None if pd.isna(v) else round(float(v), 2) for v in h[col]]
         for col in pts_cols:
             hist[col] = [int(v) for v in h[col]]
@@ -178,6 +199,7 @@ def main():
         "fng_archive_until": fng.get("archive_until") if fng else None,
         "fng_cnn_start": fng.get("cnn_start") if fng else None,
         "watchlist": wma["rows"] if wma else [],
+        "index_ma": {"window": ma_window, "near_pct": ma_near, "indexes": index_ma},
         "history": hist,
         "warnings": warnings,
     })
@@ -201,6 +223,8 @@ def main():
     for k, s in signals.items():
         v = "n/a" if s["value"] is None else f"{s['value']:.1f}"
         print(f"  {s['label']:<36} {v:>7}   +{s['points']}")
+    for k, m in index_ma.items():
+        print(f"  {m['name'] + ' vs ' + str(ma_window) + '-day MA (not scored)':<36} {m['value']:>+6.1f}%  {m['status']}")
     for w in warnings:
         print(f"  ! {w}")
     print(f"\nOpen site/index.html to view the dashboard.")

@@ -72,15 +72,16 @@
       <div class="body">
         <p class="note" id="history-hint"></p>
         <div id="score-chart" class="chart tall"></div>
-        <h3 class="sub">S&amp;P 500 <span class="dim">· SAME DATES</span></h3>
-        <div id="spx-chart" class="chart"></div>
+        <div class="sub ix-head"><h3><span id="ix-name">S&amp;P 500</span> <span class="dim">· SAME DATES · <span class="ma-key"></span> 200-DAY MA</span></h3><div id="ix-hist"></div></div>
+        <div id="index-chart" class="chart"></div>
         <div id="pick" class="pick"></div>
       </div>
     </section>
 
     <section class="panel" id="p-returns">
-      <h2>05) DOES BUYING THE FEAR WORK? <small>FWD S&amp;P RETURNS</small></h2>
+      <h2>05) DOES BUYING THE FEAR WORK? <small id="returns-idx">FWD S&amp;P 500 RETURNS</small></h2>
       <div class="body">
+        <div class="toolbar"><span class="range-lbl">INDEX</span><div id="stats-ix"></div></div>
         <div class="toolbar"><span class="range-lbl">VIEW</span><div id="stats-by" class="seg" role="group" aria-label="Break down returns by"></div></div>
         <p class="note" id="stats-hint"></p>
         <div id="stats" class="table-wrap"></div>

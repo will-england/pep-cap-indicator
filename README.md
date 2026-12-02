@@ -36,6 +36,12 @@ If a push gets rejected ("fetch first"), run `git pull --rebase` and push again.
 | **% of S&P 500 above 200-day MA** | ≤30% → +3, ≤40% → +2, ≤50% → +1 | Computed: constituents from Wikipedia, prices from Yahoo |
 | **The Pep List at 200-week MA** | ≥50% of the list → +3, ≥25% → +2, ≥3 names → +1 | Computed from the `watchlist` in `config.yaml` |
 
+### Context (shown, not scored)
+
+**S&P 500 and Nasdaq 100 vs their own 200-day MA** (Yahoo `^GSPC`, `^NDX`). Status: *below*, *at* (no more than 3% above) or *above*. Settings live under `index_ma` in `config.yaml`.
+
+It isn't part of the score because it mostly repeats the breadth signal. Since 2011, the S&P's distance from its 200-day and breadth are 0.86 correlated, and on 361 of the 362 days breadth scored +2 or more, the S&P was already below its 200-day. Being "at" the 200-day (0–3% above) had no edge at all (1-year return about the same as any day). The Nasdaq 100 is more useful as a separate view: it can sit on a different side of its 200-day than the S&P.
+
 ### The Pep List
 
 Our hand-picked watchlist (the `watchlist` in `config.yaml`).
@@ -63,16 +69,18 @@ The page is laid out like a trading terminal ("Neon Degen" theme): midnight-navy
 | **01) Pep Score** | A 12-segment meter, today's score, tier and tagline, and the tier ladder |
 | **02) Signal monitor** | Each signal's last value, the rule it's hitting, its points and a 1-year sparkline |
 | **03A–D) Signals** | One panel per signal: current value, a history chart with threshold lines, its scoring rules (the hit rule highlighted) and a short explanation |
-| **04) Pep Score history** | Daily score back to January 2011, with the S&P 500 underneath. **Click any day** to see what buying the S&P then returned: 1M, 3M, 6M and 1Y later, to today, and the worst dip in the following year |
-| **05) Does buying the fear work?** | Average forward S&P returns, day count and 1-year win rate. Switch views: **by tier**, **by total score (0–12)**, or **by each signal's points** (+3/+2/+1/0) |
+| **03E–F) Index vs 200-day MA** | S&P 500 and Nasdaq 100 distance from their 200-day MA, with history. Context only, not scored. Also listed at the bottom of the signal monitor |
+| **04) Pep Score history** | Daily score back to January 2011, with the **S&P 500 or Nasdaq 100** underneath (toggle) and its 200-day MA dashed. **Click any day** to see what buying then returned for **both** indexes (SPY / QQQ): 1M, 3M, 6M and 1Y later, to today, and the worst dip in the following year |
+| **05) Does buying the fear work?** | Average forward returns, day count and 1-year win rate, for the **S&P 500 or Nasdaq 100** (toggle; same choice as panel 04). Switch views: **by tier**, **by total score (0–12)**, **by each signal's points** (+3/+2/+1/0), or **by distance from the 200-day MA** |
 | **06) The Pep List** | Every Pep List name with sector, price, 200-week MA, a distance bar and status. **Sector chips** show hits per sector (e.g. "Health Care 4/11") and filter the table; a checkbox shows only names at or below |
 | **99) Help** | Plain-English explanation of the scoring, tiers and data |
 
 **Link options:** add these to the URL to open on a specific view:
 - `?range=5Y` (or `6M`, `1Y`, `2Y`, `10Y`, `All`)
-- `?stats=vix` (or `tiers`, `score`, `fear_greed`, `breadth`, `wma200`)
+- `?stats=vix` (or `tiers`, `score`, `fear_greed`, `breadth`, `wma200`, `ma200`)
+- `?index=ndx` (or `spx`): which index panels 04 and 05 show
 
-For example: `https://will-england.github.io/pep-cap-indicator/?range=All&stats=score`
+For example: `https://will-england.github.io/pep-cap-indicator/?range=All&stats=score&index=ndx`
 
 ## How it runs (GitHub Pages + Actions)
 
@@ -105,6 +113,7 @@ git push                      # the site rebuilds and redeploys in about a minut
 
 Everything arguable lives in **`config.yaml`**:
 - signal thresholds and points
+- `index_ma`: window (200 days) and "at" band (3%) for the unscored index context
 - `near_pct` (5%) and `knife_pct` (20%) for the 200-week rule
 - tier names, emoji (blank except 🚛) and taglines
 - the watchlist. Sector tags are looked up automatically and cached in `data/cache_sectors.json`; fix any wrong one under `sector_overrides`.
@@ -127,7 +136,7 @@ A local run changes the files in `data/` and `site/data.js`. You don't need to c
 ## Files
 
 - `update.py`: orchestrates the fetchers, scores everything (including each signal's daily points), and writes `site/data.js`, `data/latest.json` and `data/history.csv`
-- `pep/market.py`: VIX and S&P 500 index
+- `pep/market.py`: VIX, S&P 500 and Nasdaq 100 index levels, and distance from the 200-day MA
 - `pep/fear_greed.py`: CNN live data, merged with the archives
 - `pep/breadth.py`: % of S&P 500 above the 200-day MA
 - `pep/wma200.py`: watchlist vs 200-week MA
@@ -147,5 +156,6 @@ A local run changes the files in `data/` and `site/data.js`. You don't need to c
 - **The watchlist is today's list applied to every year.** Names that went bad and were dropped aren't in the history, which flatters the 200-week signal.
 - **Moving averages use dividend-adjusted prices.** They can sit slightly below what charting sites show, which use split-adjusted prices only (e.g. NVDA's 200-week MA: 124.51 here vs 124.78 on TradingView). The gap is bigger for high-dividend stocks.
 - **Weekly bars are grouped into calendar weeks.** Yahoo sometimes dates one ticker's weekly bars on a different weekday, so the code groups everything by week before averaging.
+- **Returns are index price returns** (no dividends). SPY and QQQ track the S&P 500 and Nasdaq 100 but also pay dividends and charge small fees.
 - **The returns table is a small sample:** about 6 real selloffs since 2011 drive the top tier, and consecutive days overlap heavily. The thresholds were also chosen with hindsight.
   - Looked at signal by signal, **Fear & Greed is the weakest on its own**; VIX, breadth and the 200-week MA carry most of the signal.

@@ -50,6 +50,13 @@ signals:
       - { points: 2, min: 25 }
       - { points: 1, min_count: 3 }
 
+# Context only, NOT part of the score: the S&P 500 and Nasdaq 100 vs their own 200-day MA.
+# Not scored because it mostly repeats the breadth signal: when breadth scores +2 or more,
+# the S&P 500 is almost always already below its 200-day.
+index_ma:
+  window: 200                    # trading days
+  near_pct: 3                    # "at" the 200-day MA = price no more than 3% above it
+
 tiers:                           # total score 0-12
   - { min: 9, name: "BACK UP THE TRUCK", emoji: "🚛", tagline: "Generational. Sell a kidney. (Don't sell a kidney.)" }
   - { min: 6, name: "Pep Rally",         emoji: "", tagline: "Blood in the streets. Start nibbling." }

@@ -77,6 +77,26 @@
     return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--series)" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
   };
 
+  // ---------- indexes (S&P 500 / Nasdaq 100): one choice drives panels 04 and 05 ----------
+  const MA = D.index_ma || { indexes: {}, near_pct: 3, window: 200 };
+  const INDEX = {
+    spx: { key: "spx", name: "S&P 500", short: "SPX", etf: "SPY" },
+    ndx: { key: "ndx", name: "Nasdaq 100", short: "NDX", etf: "QQQ" },
+  };
+  const IDX_KEYS = Object.keys(INDEX).filter((k) => (H[k] || []).some((v) => v != null));
+  let ix = IDX_KEYS[0] || "spx";
+  try { const v = localStorage.getItem("pep-index"); if (IDX_KEYS.includes(v)) ix = v; } catch (e) {}
+  { const v = (new URLSearchParams(location.search).get("index") || "").toLowerCase(); if (IDX_KEYS.includes(v)) ix = v; }
+  const signedPct = (v, dp = 1) => `${v > 0 ? "+" : ""}${v.toFixed(dp)}%`;
+  const MA_STATUS = {
+    below: { t: `BELOW ${MA.window}D`, c: "var(--heat-3)" },
+    at: { t: `AT (≤${MA.near_pct}% ABOVE)`, c: "var(--heat-2)" },
+    above: { t: "ABOVE", c: "var(--heat-0)" },
+  };
+  const ixToggle = () => IDX_KEYS.length < 2 ? "" :
+    `<div class="seg ix-toggle" role="group" aria-label="Index">${IDX_KEYS.map((k) =>
+      `<button type="button" data-ix="${k}" aria-pressed="${k === ix}">${INDEX[k].name} <span class="etf">${INDEX[k].etf}</span></button>`).join("")}</div>`;
+
   // ---------- 02 signal monitor ----------
   $("#monitor").innerHTML = `<tr><th>SIGNAL</th><th class="num">LAST</th><th>RULE</th><th>PTS</th><th>1Y</th></tr>` +
     Object.entries(D.signals).map(([k, s]) => {
@@ -89,7 +109,13 @@
         <td>${pipsHtml(s.points)}</td>
         <td class="spark">${spark((H[c.key] || []).slice(-252))}</td></tr>`;
     }).join("") +
-    `<tr class="base"><td class="lbl-cell">TOTAL</td><td></td><td></td><td class="mono">${D.total} / ${D.max_total}</td><td class="spark">${spark((H.score || []).slice(-252))}</td></tr>`;
+    `<tr class="base"><td class="lbl-cell">TOTAL</td><td></td><td></td><td class="mono">${D.total} / ${D.max_total}</td><td class="spark">${spark((H.score || []).slice(-252))}</td></tr>` +
+    Object.entries(MA.indexes).map(([k, m], j) => `<tr class="ctx${j ? "" : " first"}">
+      <td class="lbl-cell">${INDEX[k].short} VS ${MA.window}D</td>
+      <td class="num">${signedPct(m.value)}</td>
+      <td><span class="st" style="--c:${MA_STATUS[m.status].c}">${MA_STATUS[m.status].t}</span></td>
+      <td class="dim">NOT SCORED</td>
+      <td class="spark">${spark((H[k + "_d200"] || []).slice(-252))}</td></tr>`).join("");
 
   // ---------- line chart (inline SVG, hover crosshair + tooltip, click to pick) ----------
   function lineChart(el, opts) {
@@ -141,6 +167,15 @@
         if (!pen) { d += `M${x(i).toFixed(1)},${y(vals[i]).toFixed(1)}`; pen = true; }
         else if (o.step) d += `H${x(i).toFixed(1)}V${y(vals[i]).toFixed(1)}`;
         else d += `L${x(i).toFixed(1)},${y(vals[i]).toFixed(1)}`;
+      }
+      if (o.overlay) {   // secondary dashed series (e.g. a moving average), drawn under the main line
+        let d2 = "", pen2 = false;
+        for (let i = 0; i < n; i++) {
+          const v = o.overlay[i];
+          if (v == null) { pen2 = false; continue; }
+          d2 += `${pen2 ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`; pen2 = true;
+        }
+        s += `<path class="line2" d="${d2}"/>`;
       }
       s += `<path class="line" d="${d}"/>`;
       if (o.marker != null) {
@@ -255,14 +290,53 @@
     });
   });
 
+  // ---------- 03E/F context: index vs its own 200-day MA (not scored) ----------
+  const niceTicks = (lo, hi, minTicks = 3) => {
+    const span = hi - lo, mag = Math.pow(10, Math.floor(Math.log10(span || 1)));
+    const set = (st) => { const a = []; for (let t = Math.ceil(lo / st) * st; t <= hi + 1e-9; t += st) a.push(+t.toFixed(6)); return a; };
+    const st = [10, 5, 2.5, 2, 1, 0.5, 0.25, 0.2, 0.1].map((m) => m * mag).find((s) => set(s).length >= minTicks) || mag / 10;
+    return set(st);
+  };
+  Object.entries(MA.indexes).forEach(([k, m], j) => {
+    const I = INDEX[k], st = MA_STATUS[m.status];
+    const panel = document.createElement("section");
+    panel.className = "panel sig ctx";
+    const rules = Object.entries(MA_STATUS).map(([sk, s]) => `<span class="rule ${sk === m.status ? "hit" : ""}">${esc(s.t)}</span>`).join("");
+    panel.innerHTML = `
+      <h2>03${"EF"[j] || ""}) ${esc(I.name)} vs ${MA.window}-day MA <small>CONTEXT · NOT SCORED</small></h2>
+      <div class="body">
+        <div class="top"><div class="value">${signedPct(m.value, 2)}<small> VS ${MA.window}D MA</small></div></div>
+        <div class="detail">${I.short} ${fmtNum(m.price, 0)} · ${MA.window}-day MA ${fmtNum(m.ma, 0)} · <span style="color:${st.c}">${esc(st.t)}</span></div>
+        <div class="chart"></div>
+        <div class="rules">${rules}</div>
+        <p class="blurb">${k === "spx"
+          ? `Not part of the score: it mostly repeats the breadth signal. When breadth scores +2 or more, the S&P 500 is almost always already below its ${MA.window}-day. Shown for context.`
+          : `Not part of the score. The Nasdaq 100 is what ${I.etf} tracks. It's tech-heavy, so it can sit on a different side of its ${MA.window}-day than the S&P 500.`}</p>
+      </div>`;
+    sigEl.appendChild(panel);
+    const series = H[k + "_d200"];
+    const chartEl = panel.querySelector(".chart");
+    if (!series || !series.some((v) => v != null)) { chartEl.innerHTML = `<p class="note">No history available.</p>`; return; }
+    registerChart(chartEl, (sl) => {
+      const vals = sub(series, sl), f = vals.filter((v) => v != null);
+      const lo = Math.min(-MA.near_pct, ...f), hi = Math.max(MA.near_pct * 2, ...f), pad = (hi - lo) * 0.06;
+      const yMin = lo - pad, yMax = hi + pad;
+      return { dates: sub(H.dates, sl), values: vals, yMin, yMax, label: `${I.name} vs ${MA.window}-day MA`,
+        bands: [{ from: yMin, to: 0 }, { from: 0, to: MA.near_pct, fill: "var(--heat-2)", opacity: 0.12 }],
+        thresholds: [0], ticks: [...new Set([...niceTicks(yMin, yMax), 0])].sort((a, b) => a - b),
+        tickFmt: (v) => signedPct(v, Number.isInteger(v) ? 0 : 1), fmt: (v) => signedPct(v, 2) + " vs MA" };
+    });
+  });
+
   // ---------- 04 history + "if you'd bought" ----------
   const FWD = [["1M", 21], ["3M", 63], ["6M", 126], ["1Y", 252]];
-  const spxAt = (i) => (H.spx || [])[i];
-  const fwdRet = (i, k) => { const a = spxAt(i), b = spxAt(i + k); return a != null && b != null ? b / a - 1 : null; };
-  const worstDip = (i, k = 252) => {
-    const a = spxAt(i); if (a == null) return null;
+  // `key` = index series in H ("spx" or "ndx"); defaults to the index picked in the toggle
+  const pxAt = (i, key = ix) => (H[key] || [])[i];
+  const fwdRet = (i, k, key = ix) => { const a = pxAt(i, key), b = pxAt(i + k, key); return a != null && b != null ? b / a - 1 : null; };
+  const worstDip = (i, key = ix, k = 252) => {
+    const s = H[key] || [], a = s[i]; if (a == null) return null;
     let lo = a;
-    for (let j = i + 1; j <= Math.min(i + k, H.spx.length - 1); j++) if (H.spx[j] != null && H.spx[j] < lo) lo = H.spx[j];
+    for (let j = i + 1; j <= Math.min(i + k, s.length - 1); j++) if (s[j] != null && s[j] < lo) lo = s[j];
     return lo / a - 1;
   };
   const pct = (r, dp = 1) => r == null ? "—" : `${r >= 0 ? "▲+" : "▼"}${(r * 100).toFixed(dp)}%`;
@@ -279,33 +353,54 @@
   function renderPick() {
     if (pinned == null || !H.dates) return;
     const i = pinned, last = H.dates.length - 1, sc = H.score[i], t = tierFor(sc);
-    const tiles = FWD.map(([l, k]) => [`${l} LATER`, fwdRet(i, k)])
-      .concat([["TO TODAY", i < last ? spxAt(last) / spxAt(i) - 1 : null], ["WORST DIP NEXT 1Y", worstDip(i)]]);
+    const cols = FWD.map(([l]) => `${l} LATER`).concat(["TO TODAY", "WORST DIP NEXT 1Y"]);
+    // one row per index, so SPY and QQQ can be compared for the same day; the toggled one is highlighted
+    const rows = IDX_KEYS.map((key) => {
+      const a = pxAt(i, key);
+      const rs = FWD.map(([, k]) => fwdRet(i, k, key))
+        .concat([i < last && a != null && pxAt(last, key) != null ? pxAt(last, key) / a - 1 : null, worstDip(i, key)]);
+      return `<tr class="${key === ix ? "sel" : ""}"><td class="lbl-cell">${INDEX[key].name} <span class="etf">${INDEX[key].etf}</span></td>
+        <td class="num">${a != null ? fmtNum(a, 0) : "—"}</td>
+        ${rs.map((r) => `<td class="num ${cls(r)}">${pct(r)}</td>`).join("")}</tr>`;
+    }).join("");
     $("#pick").innerHTML = `
-      <div class="pick-head">IF YOU'D BOUGHT THE S&amp;P 500 ON ${fmtDate(H.dates[i]).toUpperCase()}
-        <span class="pill" style="--c:${tierColor(t)}">SCORE ${sc} · ${esc(tierLabel(t))}</span>
-        <span class="dim">@ ${fmtNum(spxAt(i), 0)}</span></div>
-      <div class="tiles">${tiles.map(([l, r]) => `<div class="tile"><span>${l}</span><b class="${cls(r)}">${pct(r)}</b></div>`).join("")}</div>
-      <p class="note">Click any day on the score or S&amp;P chart to pick a different date. "—" means not enough time has passed yet.</p>`;
+      <div class="pick-head">IF YOU'D BOUGHT ON ${fmtDate(H.dates[i]).toUpperCase()}
+        <span class="pill" style="--c:${tierColor(t)}">SCORE ${sc} · ${esc(tierLabel(t))}</span></div>
+      <div class="table-wrap"><table class="pick-table"><thead><tr><th>INDEX <span class="dim">(ETF)</span></th><th class="num">LEVEL</th>
+        ${cols.map((c) => `<th class="num">${c}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="note">Click any day on the score or index chart to pick a different date. Index price returns, no dividends (the ETFs also pay dividends and charge small fees). "—" means not enough time has passed yet.</p>`;
   }
 
   // ---------- 05 returns breakdown ----------
-  const STATS_VIEWS = [["tiers", "By tier"], ["score", "Score 0-12"], ["vix", "VIX"], ["fear_greed", "F&G"], ["breadth", "Breadth"], ["wma200", "200W MA"]];
+  const STATS_VIEWS = [["tiers", "By tier"], ["score", "Score 0-12"], ["vix", "VIX"], ["fear_greed", "F&G"], ["breadth", "Breadth"], ["wma200", "200W MA"]]
+    .concat(Object.keys(MA.indexes).length ? [["ma200", `vs ${MA.window}D MA`]] : []);
   let statsView = "tiers";
   try { const v = localStorage.getItem("pep-stats-view"); if (STATS_VIEWS.some(([k]) => k === v)) statsView = v; } catch (e) {}
   { const v = new URLSearchParams(location.search).get("stats"); if (STATS_VIEWS.some(([k]) => k === v)) statsView = v; }
 
   function statsGroups(view) {
+    const nm = INDEX[ix].name;
+    if (view === "ma200") {
+      const nr = MA.near_pct, w = MA.window;
+      return { series: H[ix + "_d200"], head: `${INDEX[ix].short} VS ${w}D MA WHEN BOUGHT`,
+        hint: `Average ${nm} return after buying on a day when it was this far from its own ${w}-day MA. Context only: not part of the Pep Score.`,
+        groups: [
+          { label: `≥10% below ${w}D`, c: "var(--heat-3)", test: (d) => d <= -10 },
+          { label: `0–10% below ${w}D`, c: "var(--heat-2)", test: (d) => d > -10 && d < 0 },
+          { label: `At (0–${nr}% above)`, c: "var(--heat-1)", test: (d) => d >= 0 && d <= nr },
+          { label: `More than ${nr}% above`, c: "var(--heat-0)", test: (d) => d > nr },
+        ] };
+    }
     if (view === "tiers") {
       return { series: H.score, head: "TIER WHEN BOUGHT",
-        hint: "Average S&P 500 return after buying on a day in each Pep tier, compared with buying on any day.",
+        hint: `Average ${nm} return after buying on a day in each Pep tier, compared with buying on any day.`,
         groups: tiersAsc.map((t, gi) => ({ label: tierLabel(t), c: tierColor(t),
           test: (s) => s >= t.min && (!tiersAsc[gi + 1] || s < tiersAsc[gi + 1].min) })).reverse() };
     }
     if (view === "score") {
       const groups = [];
       for (let s = D.max_total; s >= 0; s--) { const t = tierFor(s); groups.push({ label: `${s}/12 · ${tierLabel(t)}`, c: tierColor(t), test: (v) => v === s }); }
-      return { series: H.score, head: "SCORE WHEN BOUGHT", hint: "Average S&P 500 return after buying on a day with each total Pep Score.", groups };
+      return { series: H.score, head: "SCORE WHEN BOUGHT", hint: `Average ${nm} return after buying on a day with each total Pep Score.`, groups };
     }
     const sig = D.signals[view];
     const groups = [3, 2, 1, 0].map((p) => {
@@ -315,12 +410,14 @@
       return { label: `+${p} · ${rule}`, c: `var(--heat-${p})`, test: (v) => v === p };
     });
     return { series: H["pts_" + view], head: `${SIG[view].code} PTS WHEN BOUGHT`,
-      hint: `Average S&P 500 return after buying on a day when ${sig.label} scored each level, on its own (ignoring the other three signals).`, groups };
+      hint: `Average ${nm} return after buying on a day when ${sig.label} scored each level, on its own (ignoring the other three signals).`, groups };
   }
 
   function renderStats() {
     const el = $("#stats");
     if (!H.score) return;
+    $("#stats-ix").innerHTML = ixToggle();
+    $("#returns-idx").textContent = `FWD ${INDEX[ix].name.toUpperCase()} RETURNS`;
     $("#stats-by").innerHTML = STATS_VIEWS.map(([k, l]) => `<button type="button" data-v="${k}" aria-pressed="${k === statsView}">${esc(l)}</button>`).join("");
     const view = statsGroups(statsView);
     $("#stats-hint").textContent = view.hint;
@@ -346,7 +443,7 @@
     el.innerHTML = `<table><thead><tr><th>${esc(view.head)}</th><th class="num">DAYS</th>
       ${FWD.map(([l]) => `<th class="num">AVG ${l}</th>`).join("")}
       <th class="num">1Y WIN%</th><th class="num">1Y N</th></tr></thead><tbody>${rows}</tbody></table>`;
-    $("#stats-note").textContent = `S&P 500 price returns (no dividends), every trading day since ${fmtDate(H.dates[0])}. ` +
+    $("#stats-note").textContent = `${INDEX[ix].name} price returns (no dividends; ${INDEX[ix].etf} also pays a small dividend), every trading day since ${fmtDate(H.dates[0])}. ` +
       `Days in a row overlap heavily, so a handful of selloffs drive the high tiers. ` +
       (D.fng_archive_until ? `Fear & Greed before ${fmtDate(D.fng_cnn_start)} comes from an unofficial community archive of CNN's older index. ` : "") +
       `Breadth uses today's S&P 500 members for every year (survivorship bias). Not financial advice.`;
@@ -360,14 +457,23 @@
       bands: tiersAsc.map((t, i) => ({ from: t.min, to: tiersAsc[i + 1] ? tiersAsc[i + 1].min : D.max_total, fill: tierColor(t), opacity: 0.14 })),
       fmt: (v) => `${v}/12 ${esc(tierLabel(tierFor(v)))}`,
     }));
-    registerChart($("#spx-chart"), (sl) => {
-      const vals = sub(H.spx, sl), spx = vals.filter((v) => v != null);
-      const lo = Math.min(...spx), hi = Math.max(...spx), pad = (hi - lo) * 0.08;
-      const span = hi - lo + 2 * pad, mag = Math.pow(10, Math.floor(Math.log10(span)));
-      const tickSet = (st) => { const a = []; for (let t = Math.ceil((lo - pad) / st) * st; t <= hi + pad; t += st) a.push(t); return a; };
-      const step = [10, 5, 2.5, 2, 1, 0.5, 0.25, 0.2, 0.1].map((m) => m * mag).find((st) => tickSet(st).length >= 3);
-      return { ...pickOpts(sl), dates: sub(H.dates, sl), values: vals, yMin: lo - pad, yMax: hi + pad, label: "S&P 500",
-        ticks: tickSet(step), tickFmt: (v) => (v / 1000).toFixed(1) + "K", fmt: (v) => fmtNum(v, 0) };
+    // index chart: the toggled index, with its 200-day MA dashed underneath (MA = price / (1 + distance))
+    registerChart($("#index-chart"), (sl) => {
+      const vals = sub(H[ix], sl), dist = sub(H[ix + "_d200"], sl);
+      const ma = vals.map((v, i) => v != null && dist[i] != null ? v / (1 + dist[i] / 100) : null);
+      const all = vals.concat(ma).filter((v) => v != null);
+      const lo = Math.min(...all), hi = Math.max(...all), pad = (hi - lo) * 0.08;
+      return { ...pickOpts(sl), dates: sub(H.dates, sl), values: vals, overlay: ma, yMin: lo - pad, yMax: hi + pad, label: INDEX[ix].name,
+        ticks: niceTicks(lo - pad, hi + pad), tickFmt: (v) => (v / 1000).toFixed(1) + "K",
+        fmt: (v, i) => `${fmtNum(v, 0)}</b> <span>· ${MA.window}D ${ma[i] != null ? fmtNum(ma[i], 0) : "—"}</span><b>` };
+    });
+    const renderIxHead = () => { $("#ix-hist").innerHTML = ixToggle(); $("#ix-name").textContent = INDEX[ix].name; };
+    renderIxHead();
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest && e.target.closest(".ix-toggle button"); if (!b) return;
+      ix = b.dataset.ix;
+      try { localStorage.setItem("pep-index", ix); } catch (e2) {}
+      renderIxHead(); renderPick(); renderStats(); setRange(rangeMonths);
     });
     $("#history-hint").textContent = `Same rules as today, back to ${fmtDate(H.dates[0])}. Click a day to see what buying then returned.` +
       (D.fng_archive_until ? ` Fear & Greed before ${fmtDate(D.fng_cnn_start)} is from an unofficial archive.` : "");
@@ -453,12 +559,14 @@
   renderTable();
 
   // ---------- ticker tape ----------
-  const sp = (H.spx || []).filter((x) => x != null);
   const items = [];
-  if (sp.length > 1) {
-    const d1 = sp[sp.length - 1] / sp[sp.length - 2] - 1;
-    items.push(`SPX ${fmtNum(sp[sp.length - 1], 0)} <b class="${d1 >= 0 ? "pos" : "neg"}">${d1 >= 0 ? "▲" : "▼"}${(d1 * 100).toFixed(2)}%</b>`);
-  }
+  IDX_KEYS.forEach((k) => {
+    const sp = H[k].filter((x) => x != null);
+    if (sp.length < 2) return;
+    const d1 = sp[sp.length - 1] / sp[sp.length - 2] - 1, m = MA.indexes[k];
+    items.push(`${INDEX[k].short} ${fmtNum(sp[sp.length - 1], 0)} <b class="${d1 >= 0 ? "pos" : "neg"}">${d1 >= 0 ? "▲" : "▼"}${(d1 * 100).toFixed(2)}%</b>` +
+      (m ? ` <b class="${m.value >= 0 ? "pos" : "neg"}">${signedPct(m.value)} VS ${MA.window}D</b>` : ""));
+  });
   const sv = D.signals;
   if (sv.vix.value != null) items.push(`VIX ${sv.vix.value.toFixed(2)}${sv.vix.spike ? ' <b class="neg">SPIKE</b>' : ""}`);
   if (sv.fear_greed.value != null) items.push(`FEAR/GREED ${sv.fear_greed.value.toFixed(0)} <b class="neg">${esc((sv.fear_greed.rating || "").toUpperCase())}</b>`);
@@ -482,6 +590,8 @@
       <li><b>% of S&amp;P 500 above its 200-day MA</b>: when 30% or fewer are, the selling is broad.</li>
       <li><b>The Pep List at its 200-week MA</b>: how much of our hand-picked watchlist is trading at, or below, its 4-year average.</li>
     </ul>
+    <h3>Context (not scored)</h3>
+    <p>The <b>S&amp;P 500 and Nasdaq 100 vs their own ${MA.window}-day moving average</b> are shown next to the signals but don't add points. The S&amp;P one mostly repeats the breadth signal: by the time breadth scores, the index is nearly always already below its ${MA.window}-day. Use the <b>S&amp;P 500 / Nasdaq 100</b> toggle in panels 04 and 05 to see returns for SPY-style or QQQ-style buying.</p>
     <h3>Tiers</h3><ul>${tierLines}</ul>
     <h3>Data</h3>
     <p>Updated every weekday after the US close from Yahoo Finance, CNN and Wikipedia. Last update: <b>${esc(gen.toLocaleString())}</b>.</p>
