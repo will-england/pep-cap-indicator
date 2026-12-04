@@ -106,6 +106,15 @@ section { margin-top: 12px; }
 .ladder { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 12px; font-size: 11px; }
 .ladder span { padding: 2px 8px; border: 1px solid var(--line); border-radius: 2px; color: var(--text-2); }
 .ladder span.on { background: var(--c); color: var(--bg); font-weight: 700; border-color: var(--c); }
+.breakdown { display: grid; gap: 6px; }
+.bd-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(90px, 1.4fr) 2.5em; gap: 10px; align-items: center; font-size: 12px; color: var(--text-2); }
+.bd-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bd-val, .bd-pts { font-family: var(--mono); text-align: right; }
+.bd-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+.bd-bar i { height: 10px; border-radius: 2px; background: var(--track); }
+.bd-bar i.on { background: var(--value); box-shadow: 0 0 8px rgba(34, 228, 255, .55); }
+.bd-row.lit { color: var(--text); }
+.bd-row.lit .bd-pts { color: var(--value); font-weight: 700; }
 
 /* ---------- tables ---------- */
 .table-wrap { overflow-x: auto; }

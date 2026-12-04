@@ -58,6 +58,21 @@
                   detail: (s) => `${s.value.toFixed(1)}% of the list at or below its 200-week MA` +
                     (s.knives ? ` · ${s.knives} more than ${D.knife_pct ?? 20}% below` : "") },
   };
+
+  // ---------- 01 score breakdown: each signal's points out of 3 ----------
+  const MAXPTS = 3;
+  $("#breakdown").innerHTML = Object.entries(SIG).map(([k, c]) => {
+    const s = D.signals[k] || {};
+    const pts = s.points || 0;
+    const val = s.value == null ? "N/A" : c.short ? c.short(s) : c.fmt(s.value);
+    const segs = Array.from({ length: MAXPTS }, (_, i) => `<i class="${i < pts ? "on" : ""}"></i>`).join("");
+    return `<div class="bd-row${pts ? " lit" : ""}">
+      <span class="bd-name">${esc(c.code)}</span>
+      <span class="bd-val">${esc(val)}</span>
+      <span class="bd-bar">${segs}</span>
+      <span class="bd-pts">${pts ? "+" + pts : "0"}</span>
+    </div>`;
+  }).join("");
   const ELIGIBLE = D.signals.wma200 && D.signals.wma200.eligible;
   const levelVal = (l) => l.min ?? l.max ?? l.below ?? l.above;
   // k = signal id, so percent thresholds get a "%" and Pep List % rules get their name-count equivalent
