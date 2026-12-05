@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T15:12+00:00",
+  "generated_at": "2026-12-05T03:00+00:00",
   "total": 2,
   "max_total": 12,
   "tier": {
@@ -36,7 +36,7 @@
   ],
   "signals": {
     "vix": {
-      "value": 20.209999084472656,
+      "value": 21.670000076293945,
       "points": 0,
       "spike": false,
       "recent_high": 24.079999923706055,
@@ -65,7 +65,7 @@
       }
     },
     "fear_greed": {
-      "value": 40.2285714285714,
+      "value": 39.8285714285714,
       "points": 1,
       "rating": "fear",
       "stale": false,
@@ -89,7 +89,7 @@
       ]
     },
     "breadth": {
-      "value": 64.05622489959839,
+      "value": 62.44979919678715,
       "points": 0,
       "as_of": "2026-12-04",
       "detail": "498 of 503 members counted",
@@ -116,8 +116,8 @@
       "count": 19,
       "eligible": 111,
       "as_of": "2026-11-30",
-      "knives": 6,
-      "detail": "19 of 111 names within 5% or below \u00b7 6 more than 20% below",
+      "knives": 8,
+      "detail": "19 of 111 names within 5% or below \u00b7 8 more than 20% below",
       "label": "The Pep List at 200-week MA",
       "blurb": "Pep List names trading at (or within a hair of) their 200-week average.",
       "levels": [
@@ -142,400 +142,418 @@
   "fng_cnn_start": "2021-01-22",
   "watchlist": [
     {
-      "ticker": "COIN",
-      "price": 93.03,
-      "wma200": 190.81,
-      "dist_pct": -51.25,
-      "weeks": 295,
-      "status": "knife",
-      "sector": "Financials"
-    },
-    {
       "ticker": "NKE",
-      "price": 36.15,
+      "price": 34.74,
       "wma200": 72.95,
-      "dist_pct": -50.45,
+      "dist_pct": -52.38,
       "weeks": 1041,
       "status": "knife",
       "sector": "Consumer Discretionary"
     },
     {
+      "ticker": "COIN",
+      "price": 91.32,
+      "wma200": 190.8,
+      "dist_pct": -52.14,
+      "weeks": 295,
+      "status": "knife",
+      "sector": "Financials"
+    },
+    {
       "ticker": "NOW",
-      "price": 87.11,
-      "wma200": 145.0,
-      "dist_pct": -39.93,
+      "price": 84.46,
+      "wma200": 144.99,
+      "dist_pct": -41.75,
       "weeks": 754,
       "status": "knife",
       "sector": "Technology"
     },
     {
       "ticker": "ORCL",
-      "price": 100.39,
-      "wma200": 149.08,
-      "dist_pct": -32.66,
+      "price": 97.52,
+      "wma200": 149.06,
+      "dist_pct": -34.58,
       "weeks": 1041,
       "status": "knife",
       "sector": "Technology"
     },
     {
       "ticker": "DECK",
-      "price": 81.55,
-      "wma200": 116.28,
-      "dist_pct": -29.86,
+      "price": 80.31,
+      "wma200": 116.27,
+      "dist_pct": -30.93,
       "weeks": 1041,
       "status": "knife",
       "sector": "Consumer Discretionary"
     },
     {
+      "ticker": "IREN",
+      "price": 14.48,
+      "wma200": 19.24,
+      "dist_pct": -24.75,
+      "weeks": 264,
+      "status": "knife",
+      "sector": "Technology"
+    },
+    {
       "ticker": "NFLX",
-      "price": 59.58,
+      "price": 57.98,
       "wma200": 74.77,
-      "dist_pct": -20.33,
+      "dist_pct": -22.45,
       "weeks": 1041,
       "status": "knife",
       "sector": "Communication Services"
     },
     {
       "ticker": "ONON",
-      "price": 31.9,
-      "wma200": 39.03,
-      "dist_pct": -18.26,
+      "price": 31.01,
+      "wma200": 39.02,
+      "dist_pct": -20.53,
       "weeks": 273,
-      "status": "below",
+      "status": "knife",
       "sector": "Consumer Discretionary"
     },
     {
-      "ticker": "IREN",
-      "price": 16.3,
-      "wma200": 19.25,
-      "dist_pct": -15.33,
-      "weeks": 264,
-      "status": "below",
-      "sector": "Technology"
-    },
-    {
-      "ticker": "UNH",
-      "price": 365.3,
-      "wma200": 425.8,
-      "dist_pct": -14.21,
-      "weeks": 1041,
-      "status": "below",
-      "sector": "Health Care"
-    },
-    {
       "ticker": "BA",
-      "price": 172.88,
-      "wma200": 199.91,
-      "dist_pct": -13.52,
+      "price": 169.49,
+      "wma200": 199.9,
+      "dist_pct": -15.21,
       "weeks": 1041,
       "status": "below",
       "sector": "Industrials"
     },
     {
+      "ticker": "UNH",
+      "price": 362.16,
+      "wma200": 425.79,
+      "dist_pct": -14.94,
+      "weeks": 1041,
+      "status": "below",
+      "sector": "Health Care"
+    },
+    {
       "ticker": "CMG",
-      "price": 39.13,
+      "price": 38.65,
       "wma200": 44.62,
-      "dist_pct": -12.31,
+      "dist_pct": -13.38,
       "weeks": 1041,
       "status": "below",
       "sector": "Consumer Discretionary"
     },
     {
       "ticker": "BKNG",
-      "price": 150.55,
+      "price": 150.5,
       "wma200": 162.96,
-      "dist_pct": -7.61,
+      "dist_pct": -7.65,
       "weeks": 1041,
       "status": "below",
       "sector": "Consumer Discretionary"
     },
     {
       "ticker": "PEP",
-      "price": 139.96,
-      "wma200": 148.08,
-      "dist_pct": -5.48,
+      "price": 138.17,
+      "wma200": 146.51,
+      "dist_pct": -5.69,
       "weeks": 1041,
       "status": "below",
       "sector": "Consumer Staples"
     },
     {
       "ticker": "UBER",
-      "price": 65.74,
-      "wma200": 68.4,
-      "dist_pct": -3.89,
+      "price": 64.56,
+      "wma200": 68.39,
+      "dist_pct": -5.6,
       "weeks": 396,
       "status": "below",
       "sector": "Technology"
     },
     {
       "ticker": "ABT",
-      "price": 104.14,
-      "wma200": 107.89,
-      "dist_pct": -3.47,
+      "price": 103.81,
+      "wma200": 107.88,
+      "dist_pct": -3.78,
       "weeks": 1041,
       "status": "below",
       "sector": "Health Care"
     },
     {
       "ticker": "SYK",
-      "price": 320.26,
-      "wma200": 328.46,
-      "dist_pct": -2.5,
+      "price": 316.29,
+      "wma200": 328.44,
+      "dist_pct": -3.7,
       "weeks": 1041,
       "status": "below",
       "sector": "Health Care"
     },
     {
       "ticker": "ISRG",
-      "price": 426.73,
-      "wma200": 427.41,
-      "dist_pct": -0.16,
+      "price": 421.63,
+      "wma200": 427.38,
+      "dist_pct": -1.35,
       "weeks": 1041,
       "status": "below",
       "sector": "Health Care"
     },
     {
-      "ticker": "MCD",
-      "price": 281.0,
-      "wma200": 274.17,
-      "dist_pct": 2.49,
-      "weeks": 1041,
-      "status": "at",
-      "sector": "Consumer Discretionary"
-    },
-    {
       "ticker": "AMT",
-      "price": 187.21,
+      "price": 187.78,
       "wma200": 181.55,
-      "dist_pct": 3.12,
+      "dist_pct": 3.43,
       "weeks": 1041,
       "status": "at",
       "sector": "Real Estate"
     },
     {
-      "ticker": "DVN",
-      "price": 43.11,
-      "wma200": 40.65,
-      "dist_pct": 6.06,
+      "ticker": "MCD",
+      "price": 284.64,
+      "wma200": 274.19,
+      "dist_pct": 3.81,
       "weeks": 1041,
-      "status": "above",
-      "sector": "Energy"
-    },
-    {
-      "ticker": "F",
-      "price": 11.66,
-      "wma200": 10.83,
-      "dist_pct": 7.76,
-      "weeks": 1041,
-      "status": "above",
+      "status": "at",
       "sector": "Consumer Discretionary"
     },
     {
       "ticker": "MDLZ",
-      "price": 67.31,
+      "price": 66.53,
       "wma200": 62.13,
-      "dist_pct": 8.33,
+      "dist_pct": 7.08,
       "weeks": 1041,
       "status": "above",
       "sector": "Consumer Staples"
     },
     {
+      "ticker": "DVN",
+      "price": 43.59,
+      "wma200": 40.65,
+      "dist_pct": 7.23,
+      "weeks": 1041,
+      "status": "above",
+      "sector": "Energy"
+    },
+    {
       "ticker": "HD",
-      "price": 363.02,
-      "wma200": 332.09,
-      "dist_pct": 9.31,
+      "price": 356.79,
+      "wma200": 332.06,
+      "dist_pct": 7.45,
       "weeks": 1041,
       "status": "above",
       "sector": "Consumer Discretionary"
     },
     {
       "ticker": "LOW",
-      "price": 243.3,
-      "wma200": 221.59,
-      "dist_pct": 9.8,
+      "price": 239.53,
+      "wma200": 221.57,
+      "dist_pct": 8.1,
+      "weeks": 1041,
+      "status": "above",
+      "sector": "Consumer Discretionary"
+    },
+    {
+      "ticker": "MSFT",
+      "price": 450.0,
+      "wma200": 408.98,
+      "dist_pct": 10.03,
+      "weeks": 1041,
+      "status": "above",
+      "sector": "Technology"
+    },
+    {
+      "ticker": "F",
+      "price": 11.98,
+      "wma200": 10.83,
+      "dist_pct": 10.65,
       "weeks": 1041,
       "status": "above",
       "sector": "Consumer Discretionary"
     },
     {
       "ticker": "PLD",
-      "price": 127.65,
-      "wma200": 115.65,
-      "dist_pct": 10.38,
+      "price": 128.37,
+      "wma200": 115.66,
+      "dist_pct": 10.99,
       "weeks": 1041,
       "status": "above",
       "sector": "Real Estate"
     },
     {
       "ticker": "NVDA",
-      "price": 138.05,
+      "price": 138.81,
       "wma200": 124.91,
-      "dist_pct": 10.52,
+      "dist_pct": 11.13,
       "weeks": 1041,
       "status": "above",
       "sector": "Technology"
-    },
-    {
-      "ticker": "MSFT",
-      "price": 455.91,
-      "wma200": 409.01,
-      "dist_pct": 11.47,
-      "weeks": 1041,
-      "status": "above",
-      "sector": "Technology"
-    },
-    {
-      "ticker": "ETN",
-      "price": 345.64,
-      "wma200": 303.96,
-      "dist_pct": 13.71,
-      "weeks": 1041,
-      "status": "above",
-      "sector": "Industrials"
-    },
-    {
-      "ticker": "BAC",
-      "price": 47.03,
-      "wma200": 41.24,
-      "dist_pct": 14.03,
-      "weeks": 1041,
-      "status": "above",
-      "sector": "Financials"
     },
     {
       "ticker": "CEG",
-      "price": 251.85,
-      "wma200": 220.72,
-      "dist_pct": 14.1,
+      "price": 248.05,
+      "wma200": 220.7,
+      "dist_pct": 12.39,
       "weeks": 255,
       "status": "above",
       "sector": "Utilities"
     },
     {
-      "ticker": "O",
-      "price": 60.22,
-      "wma200": 52.46,
-      "dist_pct": 14.81,
+      "ticker": "ETN",
+      "price": 342.78,
+      "wma200": 303.95,
+      "dist_pct": 12.78,
       "weeks": 1041,
       "status": "above",
-      "sector": "Real Estate"
-    },
-    {
-      "ticker": "FCX",
-      "price": 53.22,
-      "wma200": 45.99,
-      "dist_pct": 15.73,
-      "weeks": 1041,
-      "status": "above",
-      "sector": "Materials"
+      "sector": "Industrials"
     },
     {
       "ticker": "T",
-      "price": 23.47,
+      "price": 22.9,
       "wma200": 20.13,
-      "dist_pct": 16.58,
+      "dist_pct": 13.77,
       "weeks": 1041,
       "status": "above",
       "sector": "Communication Services"
     },
     {
+      "ticker": "BAC",
+      "price": 46.8,
+      "wma200": 40.96,
+      "dist_pct": 14.26,
+      "weeks": 1041,
+      "status": "above",
+      "sector": "Financials"
+    },
+    {
+      "ticker": "O",
+      "price": 60.25,
+      "wma200": 52.46,
+      "dist_pct": 14.86,
+      "weeks": 1041,
+      "status": "above",
+      "sector": "Real Estate"
+    },
+    {
       "ticker": "HON",
-      "price": 235.87,
-      "wma200": 202.3,
-      "dist_pct": 16.6,
+      "price": 232.74,
+      "wma200": 202.28,
+      "dist_pct": 15.06,
       "weeks": 1041,
       "status": "above",
       "sector": "Industrials"
     },
     {
       "ticker": "SHW",
-      "price": 367.47,
-      "wma200": 313.96,
-      "dist_pct": 17.04,
+      "price": 362.5,
+      "wma200": 313.93,
+      "dist_pct": 15.47,
       "weeks": 1041,
       "status": "above",
       "sector": "Materials"
     },
     {
+      "ticker": "FCX",
+      "price": 54.06,
+      "wma200": 45.99,
+      "dist_pct": 17.54,
+      "weeks": 1041,
+      "status": "above",
+      "sector": "Materials"
+    },
+    {
+      "ticker": "APD",
+      "price": 318.48,
+      "wma200": 269.13,
+      "dist_pct": 18.34,
+      "weeks": 1041,
+      "status": "above",
+      "sector": "Materials"
+    },
+    {
+      "ticker": "PG",
+      "price": 175.88,
+      "wma200": 148.58,
+      "dist_pct": 18.37,
+      "weeks": 1041,
+      "status": "above",
+      "sector": "Consumer Staples"
+    },
+    {
       "ticker": "TJX",
-      "price": 137.53,
-      "wma200": 116.44,
-      "dist_pct": 18.11,
+      "price": 138.83,
+      "wma200": 116.45,
+      "dist_pct": 19.22,
       "weeks": 1041,
       "status": "above",
       "sector": "Consumer Discretionary"
     },
     {
-      "ticker": "BKR",
-      "price": 48.38,
-      "wma200": 40.9,
-      "dist_pct": 18.29,
-      "weeks": 1041,
-      "status": "above",
-      "sector": "Energy"
-    },
-    {
-      "ticker": "PG",
-      "price": 177.85,
-      "wma200": 148.59,
-      "dist_pct": 19.69,
-      "weeks": 1041,
-      "status": "above",
-      "sector": "Consumer Staples"
-    },
-    {
-      "ticker": "APD",
-      "price": 322.42,
-      "wma200": 269.15,
-      "dist_pct": 19.79,
-      "weeks": 1041,
-      "status": "above",
-      "sector": "Materials"
-    },
-    {
       "ticker": "CL",
-      "price": 100.05,
-      "wma200": 83.03,
-      "dist_pct": 20.5,
+      "price": 99.08,
+      "wma200": 83.02,
+      "dist_pct": 19.34,
       "weeks": 1041,
       "status": "above",
       "sector": "Consumer Staples"
-    },
-    {
-      "ticker": "WM",
-      "price": 242.12,
-      "wma200": 200.51,
-      "dist_pct": 20.75,
-      "weeks": 1041,
-      "status": "above",
-      "sector": "Industrials"
     },
     {
       "ticker": "AXP",
-      "price": 312.91,
-      "wma200": 258.94,
-      "dist_pct": 20.84,
+      "price": 309.04,
+      "wma200": 258.92,
+      "dist_pct": 19.36,
       "weeks": 1041,
       "status": "above",
       "sector": "Financials"
     },
     {
+      "ticker": "BKR",
+      "price": 48.91,
+      "wma200": 40.91,
+      "dist_pct": 19.57,
+      "weeks": 1041,
+      "status": "above",
+      "sector": "Energy"
+    },
+    {
       "ticker": "META",
-      "price": 632.39,
-      "wma200": 521.72,
-      "dist_pct": 21.21,
+      "price": 625.7,
+      "wma200": 521.69,
+      "dist_pct": 19.94,
       "weeks": 760,
       "status": "above",
       "sector": "Communication Services"
     },
     {
-      "ticker": "EQIX",
-      "price": 1004.16,
-      "wma200": 820.86,
-      "dist_pct": 22.33,
+      "ticker": "SBUX",
+      "price": 109.37,
+      "wma200": 90.39,
+      "dist_pct": 21.0,
       "weeks": 1041,
       "status": "above",
-      "sector": "Real Estate"
+      "sector": "Consumer Discretionary"
+    },
+    {
+      "ticker": "WM",
+      "price": 244.42,
+      "wma200": 199.75,
+      "dist_pct": 22.37,
+      "weeks": 1041,
+      "status": "above",
+      "sector": "Industrials"
+    },
+    {
+      "ticker": "LIN",
+      "price": 528.92,
+      "wma200": 431.65,
+      "dist_pct": 22.53,
+      "weeks": 1041,
+      "status": "above",
+      "sector": "Materials"
+    },
+    {
+      "ticker": "SO",
+      "price": 95.82,
+      "wma200": 78.2,
+      "dist_pct": 22.54,
+      "weeks": 1041,
+      "status": "above",
+      "sector": "Utilities"
     },
     {
       "ticker": "NEE",
@@ -547,179 +565,170 @@
       "sector": "Utilities"
     },
     {
-      "ticker": "SBUX",
-      "price": 111.03,
-      "wma200": 90.4,
-      "dist_pct": 22.82,
+      "ticker": "EQIX",
+      "price": 1014.52,
+      "wma200": 820.91,
+      "dist_pct": 23.58,
       "weeks": 1041,
       "status": "above",
-      "sector": "Consumer Discretionary"
-    },
-    {
-      "ticker": "LIN",
-      "price": 531.51,
-      "wma200": 431.67,
-      "dist_pct": 23.13,
-      "weeks": 1041,
-      "status": "above",
-      "sector": "Materials"
-    },
-    {
-      "ticker": "SO",
-      "price": 96.86,
-      "wma200": 78.2,
-      "dist_pct": 23.85,
-      "weeks": 1041,
-      "status": "above",
-      "sector": "Utilities"
-    },
-    {
-      "ticker": "VRTX",
-      "price": 541.44,
-      "wma200": 431.65,
-      "dist_pct": 25.44,
-      "weeks": 1041,
-      "status": "above",
-      "sector": "Health Care"
+      "sector": "Real Estate"
     },
     {
       "ticker": "WFC",
-      "price": 81.2,
+      "price": 80.59,
       "wma200": 63.87,
-      "dist_pct": 27.13,
+      "dist_pct": 26.18,
       "weeks": 1041,
       "status": "above",
       "sector": "Financials"
     },
     {
+      "ticker": "VRTX",
+      "price": 547.34,
+      "wma200": 431.68,
+      "dist_pct": 26.79,
+      "weeks": 1041,
+      "status": "above",
+      "sector": "Health Care"
+    },
+    {
       "ticker": "DUK",
-      "price": 132.66,
+      "price": 132.17,
       "wma200": 103.65,
-      "dist_pct": 27.99,
+      "dist_pct": 27.52,
       "weeks": 1041,
       "status": "above",
       "sector": "Utilities"
     },
     {
       "ticker": "BLK",
-      "price": 1152.51,
-      "wma200": 888.77,
-      "dist_pct": 29.67,
+      "price": 1144.7,
+      "wma200": 888.73,
+      "dist_pct": 28.8,
       "weeks": 1041,
       "status": "above",
       "sector": "Financials"
     },
     {
-      "ticker": "TMO",
-      "price": 698.11,
-      "wma200": 536.61,
-      "dist_pct": 30.1,
+      "ticker": "DIS",
+      "price": 130.03,
+      "wma200": 100.66,
+      "dist_pct": 29.18,
       "weeks": 1041,
       "status": "above",
-      "sector": "Health Care"
+      "sector": "Communication Services"
     },
     {
-      "ticker": "DIS",
-      "price": 131.05,
-      "wma200": 100.66,
-      "dist_pct": 30.19,
+      "ticker": "HOOD",
+      "price": 69.06,
+      "wma200": 52.9,
+      "dist_pct": 30.55,
+      "weeks": 280,
+      "status": "above",
+      "sector": "Financials"
+    },
+    {
+      "ticker": "VZ",
+      "price": 48.45,
+      "wma200": 37.06,
+      "dist_pct": 30.73,
       "weeks": 1041,
       "status": "above",
       "sector": "Communication Services"
     },
     {
       "ticker": "AMZN",
-      "price": 254.2,
+      "price": 254.52,
       "wma200": 193.67,
-      "dist_pct": 31.25,
+      "dist_pct": 31.42,
       "weeks": 1041,
       "status": "above",
       "sector": "Consumer Discretionary"
     },
     {
       "ticker": "BRK-B",
-      "price": 583.21,
-      "wma200": 442.66,
-      "dist_pct": 31.75,
+      "price": 581.95,
+      "wma200": 442.65,
+      "dist_pct": 31.47,
       "weeks": 1041,
       "status": "above",
       "sector": "Financials"
     },
     {
-      "ticker": "COP",
-      "price": 136.86,
-      "wma200": 103.32,
-      "dist_pct": 32.46,
+      "ticker": "TMO",
+      "price": 705.92,
+      "wma200": 536.65,
+      "dist_pct": 31.54,
       "weeks": 1041,
       "status": "above",
-      "sector": "Energy"
-    },
-    {
-      "ticker": "VZ",
-      "price": 49.18,
-      "wma200": 37.07,
-      "dist_pct": 32.68,
-      "weeks": 1041,
-      "status": "above",
-      "sector": "Communication Services"
+      "sector": "Health Care"
     },
     {
       "ticker": "UNP",
-      "price": 304.34,
-      "wma200": 229.34,
-      "dist_pct": 32.7,
-      "weeks": 1041,
-      "status": "above",
-      "sector": "Industrials"
-    },
-    {
-      "ticker": "CAT",
-      "price": 584.65,
-      "wma200": 440.03,
-      "dist_pct": 32.86,
+      "price": 302.24,
+      "wma200": 228.26,
+      "dist_pct": 32.41,
       "weeks": 1041,
       "status": "above",
       "sector": "Industrials"
     },
     {
       "ticker": "LMT",
-      "price": 627.66,
+      "price": 627.11,
       "wma200": 472.38,
-      "dist_pct": 32.87,
+      "dist_pct": 32.75,
+      "weeks": 1041,
+      "status": "above",
+      "sector": "Industrials"
+    },
+    {
+      "ticker": "COP",
+      "price": 137.33,
+      "wma200": 103.33,
+      "dist_pct": 32.91,
+      "weeks": 1041,
+      "status": "above",
+      "sector": "Energy"
+    },
+    {
+      "ticker": "CAT",
+      "price": 586.44,
+      "wma200": 440.04,
+      "dist_pct": 33.27,
       "weeks": 1041,
       "status": "above",
       "sector": "Industrials"
     },
     {
       "ticker": "VAC",
-      "price": 112.18,
-      "wma200": 82.82,
-      "dist_pct": 35.46,
+      "price": 110.48,
+      "wma200": 82.81,
+      "dist_pct": 33.42,
       "weeks": 787,
       "status": "above",
       "sector": "Consumer Discretionary"
     },
     {
-      "ticker": "INTC",
-      "price": 58.11,
-      "wma200": 42.64,
-      "dist_pct": 36.29,
+      "ticker": "MS",
+      "price": 169.9,
+      "wma200": 125.07,
+      "dist_pct": 35.85,
       "weeks": 1041,
       "status": "above",
-      "sector": "Technology"
+      "sector": "Financials"
     },
     {
-      "ticker": "MS",
-      "price": 170.77,
-      "wma200": 125.07,
-      "dist_pct": 36.54,
+      "ticker": "MA",
+      "price": 668.06,
+      "wma200": 488.72,
+      "dist_pct": 36.7,
       "weeks": 1041,
       "status": "above",
       "sector": "Financials"
     },
     {
       "ticker": "TSLA",
-      "price": 410.64,
+      "price": 410.65,
       "wma200": 300.18,
       "dist_pct": 36.8,
       "weeks": 858,
@@ -728,421 +737,412 @@
     },
     {
       "ticker": "JPM",
-      "price": 319.79,
-      "wma200": 231.92,
-      "dist_pct": 37.89,
+      "price": 317.85,
+      "wma200": 231.91,
+      "dist_pct": 37.06,
       "weeks": 1041,
       "status": "above",
       "sector": "Financials"
     },
     {
-      "ticker": "AMAT",
-      "price": 320.98,
-      "wma200": 232.53,
-      "dist_pct": 38.04,
+      "ticker": "INTC",
+      "price": 58.51,
+      "wma200": 42.64,
+      "dist_pct": 37.22,
       "weeks": 1041,
       "status": "above",
       "sector": "Technology"
     },
     {
-      "ticker": "MA",
-      "price": 676.12,
-      "wma200": 488.76,
-      "dist_pct": 38.33,
-      "weeks": 1041,
-      "status": "above",
-      "sector": "Financials"
-    },
-    {
-      "ticker": "HOOD",
-      "price": 73.2,
-      "wma200": 52.92,
-      "dist_pct": 38.33,
-      "weeks": 280,
-      "status": "above",
-      "sector": "Financials"
-    },
-    {
       "ticker": "GOOGL",
-      "price": 286.56,
-      "wma200": 206.39,
-      "dist_pct": 38.85,
+      "price": 285.39,
+      "wma200": 206.38,
+      "dist_pct": 38.28,
       "weeks": 1041,
       "status": "above",
       "sector": "Communication Services"
     },
     {
-      "ticker": "CVX",
-      "price": 211.18,
-      "wma200": 152.07,
-      "dist_pct": 38.87,
+      "ticker": "MRK",
+      "price": 144.56,
+      "wma200": 104.54,
+      "dist_pct": 38.28,
       "weeks": 1041,
       "status": "above",
-      "sector": "Energy"
+      "sector": "Health Care"
+    },
+    {
+      "ticker": "AMAT",
+      "price": 321.6,
+      "wma200": 232.53,
+      "dist_pct": 38.3,
+      "weeks": 1041,
+      "status": "above",
+      "sector": "Technology"
     },
     {
       "ticker": "COST",
-      "price": 1112.84,
-      "wma200": 797.85,
-      "dist_pct": 39.48,
+      "price": 1105.04,
+      "wma200": 797.81,
+      "dist_pct": 38.51,
       "weeks": 1041,
       "status": "above",
       "sector": "Consumer Staples"
     },
     {
       "ticker": "GS",
-      "price": 824.41,
-      "wma200": 589.24,
-      "dist_pct": 39.91,
+      "price": 819.5,
+      "wma200": 589.21,
+      "dist_pct": 39.08,
       "weeks": 1041,
       "status": "above",
       "sector": "Financials"
     },
     {
-      "ticker": "MRK",
-      "price": 146.31,
-      "wma200": 104.55,
-      "dist_pct": 39.94,
+      "ticker": "CVX",
+      "price": 212.31,
+      "wma200": 152.07,
+      "dist_pct": 39.61,
       "weeks": 1041,
       "status": "above",
-      "sector": "Health Care"
+      "sector": "Energy"
     },
     {
       "ticker": "XOM",
-      "price": 161.44,
+      "price": 162.3,
       "wma200": 114.94,
-      "dist_pct": 40.46,
+      "dist_pct": 41.2,
       "weeks": 1041,
       "status": "above",
       "sector": "Energy"
     },
     {
       "ticker": "V",
-      "price": 435.75,
-      "wma200": 299.46,
-      "dist_pct": 45.51,
+      "price": 430.97,
+      "wma200": 299.43,
+      "dist_pct": 43.93,
       "weeks": 977,
       "status": "above",
       "sector": "Financials"
     },
     {
       "ticker": "KO",
-      "price": 95.65,
+      "price": 95.72,
       "wma200": 65.58,
-      "dist_pct": 45.86,
+      "dist_pct": 45.97,
       "weeks": 1041,
       "status": "above",
       "sector": "Consumer Staples"
     },
     {
-      "ticker": "AVGO",
-      "price": 315.46,
-      "wma200": 215.51,
-      "dist_pct": 46.38,
-      "weeks": 905,
-      "status": "above",
-      "sector": "Technology"
-    },
-    {
       "ticker": "DE",
-      "price": 676.71,
-      "wma200": 457.89,
-      "dist_pct": 47.79,
+      "price": 670.16,
+      "wma200": 457.86,
+      "dist_pct": 46.37,
       "weeks": 1041,
       "status": "above",
       "sector": "Industrials"
     },
     {
-      "ticker": "VRT",
-      "price": 187.44,
-      "wma200": 125.7,
-      "dist_pct": 49.11,
-      "weeks": 436,
+      "ticker": "AVGO",
+      "price": 317.18,
+      "wma200": 215.52,
+      "dist_pct": 47.17,
+      "weeks": 905,
       "status": "above",
-      "sector": "Industrials"
+      "sector": "Technology"
     },
     {
       "ticker": "PM",
-      "price": 192.29,
+      "price": 190.62,
       "wma200": 128.86,
-      "dist_pct": 49.22,
+      "dist_pct": 47.93,
       "weeks": 977,
       "status": "above",
       "sector": "Consumer Staples"
     },
     {
       "ticker": "TXN",
-      "price": 284.33,
-      "wma200": 190.19,
-      "dist_pct": 49.49,
+      "price": 282.19,
+      "wma200": 190.18,
+      "dist_pct": 48.38,
       "weeks": 1041,
       "status": "above",
       "sector": "Technology"
     },
     {
-      "ticker": "C",
-      "price": 116.37,
-      "wma200": 76.91,
-      "dist_pct": 51.3,
-      "weeks": 1041,
-      "status": "above",
-      "sector": "Financials"
-    },
-    {
       "ticker": "WMT",
-      "price": 128.57,
-      "wma200": 84.17,
-      "dist_pct": 52.76,
+      "price": 126.76,
+      "wma200": 84.16,
+      "dist_pct": 50.62,
       "weeks": 1041,
       "status": "above",
       "sector": "Consumer Staples"
     },
     {
+      "ticker": "C",
+      "price": 116.59,
+      "wma200": 76.91,
+      "dist_pct": 51.58,
+      "weeks": 1041,
+      "status": "above",
+      "sector": "Financials"
+    },
+    {
       "ticker": "AAPL",
-      "price": 348.21,
-      "wma200": 227.71,
-      "dist_pct": 52.92,
+      "price": 345.87,
+      "wma200": 227.7,
+      "dist_pct": 51.9,
       "weeks": 1041,
       "status": "above",
       "sector": "Technology"
     },
     {
+      "ticker": "LRCX",
+      "price": 196.5,
+      "wma200": 129.11,
+      "dist_pct": 52.2,
+      "weeks": 1041,
+      "status": "above",
+      "sector": "Technology"
+    },
+    {
+      "ticker": "VRT",
+      "price": 191.54,
+      "wma200": 125.72,
+      "dist_pct": 52.35,
+      "weeks": 436,
+      "status": "above",
+      "sector": "Industrials"
+    },
+    {
       "ticker": "SPG",
-      "price": 233.31,
+      "price": 232.59,
       "wma200": 151.99,
-      "dist_pct": 53.5,
+      "dist_pct": 53.03,
       "weeks": 1041,
       "status": "above",
       "sector": "Real Estate"
     },
     {
       "ticker": "JNJ",
-      "price": 270.14,
-      "wma200": 174.64,
-      "dist_pct": 54.68,
+      "price": 268.29,
+      "wma200": 174.63,
+      "dist_pct": 53.64,
       "weeks": 1041,
       "status": "above",
       "sector": "Health Care"
     },
     {
       "ticker": "HLT",
-      "price": 369.03,
+      "price": 369.84,
       "wma200": 237.36,
-      "dist_pct": 55.48,
+      "dist_pct": 55.81,
       "weeks": 678,
       "status": "above",
       "sector": "Consumer Discretionary"
     },
     {
-      "ticker": "MRVL",
-      "price": 148.71,
-      "wma200": 94.86,
-      "dist_pct": 56.77,
-      "weeks": 1041,
-      "status": "above",
-      "sector": "Technology"
-    },
-    {
-      "ticker": "ABBV",
-      "price": 288.47,
-      "wma200": 182.91,
-      "dist_pct": 57.71,
-      "weeks": 727,
-      "status": "above",
-      "sector": "Health Care"
-    },
-    {
       "ticker": "RTX",
-      "price": 209.0,
-      "wma200": 131.2,
-      "dist_pct": 59.3,
+      "price": 206.26,
+      "wma200": 131.19,
+      "dist_pct": 57.22,
       "weeks": 1041,
       "status": "above",
       "sector": "Industrials"
     },
     {
-      "ticker": "LRCX",
-      "price": 210.94,
-      "wma200": 129.18,
-      "dist_pct": 63.29,
+      "ticker": "ABBV",
+      "price": 289.55,
+      "wma200": 182.92,
+      "dist_pct": 58.3,
+      "weeks": 727,
+      "status": "above",
+      "sector": "Health Care"
+    },
+    {
+      "ticker": "MRVL",
+      "price": 151.91,
+      "wma200": 94.87,
+      "dist_pct": 60.12,
       "weeks": 1041,
       "status": "above",
       "sector": "Technology"
     },
     {
       "ticker": "TSM",
-      "price": 359.67,
-      "wma200": 215.98,
-      "dist_pct": 66.53,
+      "price": 358.41,
+      "wma200": 215.97,
+      "dist_pct": 65.95,
       "weeks": 1041,
       "status": "above",
       "sector": "Technology"
     },
     {
       "ticker": "GE",
-      "price": 337.56,
-      "wma200": 202.55,
-      "dist_pct": 66.66,
+      "price": 336.82,
+      "wma200": 202.54,
+      "dist_pct": 66.29,
       "weeks": 1041,
       "status": "above",
       "sector": "Industrials"
     },
     {
       "ticker": "CSCO",
-      "price": 107.92,
-      "wma200": 64.54,
-      "dist_pct": 67.21,
+      "price": 109.46,
+      "wma200": 64.55,
+      "dist_pct": 69.58,
       "weeks": 1041,
       "status": "above",
       "sector": "Technology"
     },
     {
       "ticker": "LLY",
-      "price": 1412.16,
-      "wma200": 804.41,
-      "dist_pct": 75.55,
+      "price": 1424.07,
+      "wma200": 804.47,
+      "dist_pct": 77.02,
       "weeks": 1041,
       "status": "above",
       "sector": "Health Care"
     },
     {
       "ticker": "NEM",
-      "price": 112.39,
-      "wma200": 63.67,
-      "dist_pct": 76.53,
+      "price": 114.43,
+      "wma200": 63.68,
+      "dist_pct": 79.7,
       "weeks": 1041,
       "status": "above",
       "sector": "Materials"
     },
     {
       "ticker": "PWR",
-      "price": 645.27,
-      "wma200": 356.13,
-      "dist_pct": 81.19,
+      "price": 654.85,
+      "wma200": 356.18,
+      "dist_pct": 83.85,
       "weeks": 1041,
       "status": "above",
       "sector": "Industrials"
     },
     {
       "ticker": "PSX",
-      "price": 247.45,
-      "wma200": 135.85,
-      "dist_pct": 82.15,
+      "price": 251.83,
+      "wma200": 135.87,
+      "dist_pct": 85.35,
       "weeks": 765,
       "status": "above",
       "sector": "Energy"
     },
     {
       "ticker": "ANET",
-      "price": 191.23,
-      "wma200": 101.8,
-      "dist_pct": 87.86,
+      "price": 196.05,
+      "wma200": 101.82,
+      "dist_pct": 92.55,
       "weeks": 653,
       "status": "above",
       "sector": "Technology"
     },
     {
       "ticker": "PLTR",
-      "price": 177.49,
+      "price": 177.92,
       "wma200": 85.58,
-      "dist_pct": 107.4,
+      "dist_pct": 107.89,
       "weeks": 323,
       "status": "above",
       "sector": "Technology"
     },
     {
       "ticker": "CAKE",
-      "price": 107.65,
+      "price": 108.53,
       "wma200": 50.49,
-      "dist_pct": 113.21,
+      "dist_pct": 114.94,
       "weeks": 1041,
       "status": "above",
       "sector": "Consumer Discretionary"
     },
     {
       "ticker": "AMD",
-      "price": 446.02,
-      "wma200": 204.66,
-      "dist_pct": 117.93,
+      "price": 451.14,
+      "wma200": 204.68,
+      "dist_pct": 120.41,
       "weeks": 1041,
       "status": "above",
       "sector": "Technology"
     },
     {
       "ticker": "SPHR",
-      "price": 137.16,
-      "wma200": 62.45,
-      "dist_pct": 119.62,
+      "price": 140.07,
+      "wma200": 62.47,
+      "dist_pct": 124.23,
       "weeks": 348,
       "status": "above",
       "sector": "Communication Services"
     },
     {
-      "ticker": "DELL",
-      "price": 348.35,
-      "wma200": 151.26,
-      "dist_pct": 130.3,
-      "weeks": 538,
-      "status": "above",
-      "sector": "Technology"
-    },
-    {
       "ticker": "OKTA",
-      "price": 231.3,
-      "wma200": 97.62,
-      "dist_pct": 136.96,
+      "price": 228.41,
+      "wma200": 97.6,
+      "dist_pct": 134.02,
       "weeks": 505,
       "status": "above",
       "sector": "Technology"
     },
     {
+      "ticker": "DELL",
+      "price": 355.17,
+      "wma200": 151.29,
+      "dist_pct": 134.76,
+      "weeks": 538,
+      "status": "above",
+      "sector": "Technology"
+    },
+    {
       "ticker": "PANW",
-      "price": 461.34,
-      "wma200": 186.97,
-      "dist_pct": 146.74,
+      "price": 466.61,
+      "wma200": 187.0,
+      "dist_pct": 149.52,
       "weeks": 751,
       "status": "above",
       "sector": "Technology"
     },
     {
-      "ticker": "NET",
-      "price": 367.0,
-      "wma200": 143.68,
-      "dist_pct": 155.43,
-      "weeks": 378,
-      "status": "above",
-      "sector": "Technology"
-    },
-    {
       "ticker": "CRWD",
-      "price": 264.41,
-      "wma200": 100.61,
-      "dist_pct": 162.81,
+      "price": 267.31,
+      "wma200": 100.62,
+      "dist_pct": 165.65,
       "weeks": 391,
       "status": "above",
       "sector": "Technology"
     },
     {
+      "ticker": "NET",
+      "price": 384.01,
+      "wma200": 143.76,
+      "dist_pct": 167.11,
+      "weeks": 378,
+      "status": "above",
+      "sector": "Technology"
+    },
+    {
       "ticker": "MU",
-      "price": 709.41,
-      "wma200": 254.24,
-      "dist_pct": 179.04,
+      "price": 727.08,
+      "wma200": 254.33,
+      "dist_pct": 185.89,
       "weeks": 1041,
       "status": "above",
       "sector": "Technology"
     },
     {
       "ticker": "MRNA",
-      "price": 251.73,
-      "wma200": 82.93,
-      "dist_pct": 203.53,
+      "price": 253.34,
+      "wma200": 82.94,
+      "dist_pct": 205.45,
       "weeks": 418,
       "status": "above",
       "sector": "Health Care"
     },
     {
       "ticker": "RDDT",
-      "price": 94.35,
+      "price": 97.39,
       "wma200": null,
       "dist_pct": null,
       "weeks": 142,
@@ -1151,7 +1151,7 @@
     },
     {
       "ticker": "GEV",
-      "price": 781.86,
+      "price": 785.17,
       "wma200": null,
       "dist_pct": null,
       "weeks": 141,
@@ -1160,7 +1160,7 @@
     },
     {
       "ticker": "CRCL",
-      "price": 43.9,
+      "price": 44.7,
       "wma200": null,
       "dist_pct": null,
       "weeks": 79,
@@ -1169,7 +1169,7 @@
     },
     {
       "ticker": "NBIS",
-      "price": 100.5,
+      "price": 101.65,
       "wma200": null,
       "dist_pct": null,
       "weeks": 111,
@@ -1178,7 +1178,7 @@
     },
     {
       "ticker": "CRWV",
-      "price": 47.92,
+      "price": 47.94,
       "wma200": null,
       "dist_pct": null,
       "weeks": 89,
@@ -1187,7 +1187,7 @@
     },
     {
       "ticker": "ARM",
-      "price": 159.97,
+      "price": 161.39,
       "wma200": null,
       "dist_pct": null,
       "weeks": 169,
@@ -1196,7 +1196,7 @@
     },
     {
       "ticker": "SNDK",
-      "price": 101.12,
+      "price": 102.46,
       "wma200": null,
       "dist_pct": null,
       "weeks": 95,
@@ -1205,7 +1205,7 @@
     },
     {
       "ticker": "CAVA",
-      "price": 59.87,
+      "price": 59.89,
       "wma200": null,
       "dist_pct": null,
       "weeks": 182,
@@ -1214,7 +1214,7 @@
     },
     {
       "ticker": "SPCX",
-      "price": 131.37,
+      "price": 132.01,
       "wma200": null,
       "dist_pct": null,
       "weeks": 26,
@@ -1229,19 +1229,19 @@
       "spx": {
         "name": "S&P 500",
         "etf": "SPY",
-        "value": -0.6703208098226998,
+        "value": -0.9527365944705601,
         "status": "below",
-        "price": 7317.97998046875,
-        "ma": 7367.3649609375,
+        "price": 7297.06982421875,
+        "ma": 7367.26041015625,
         "as_of": "2026-12-04"
       },
       "ndx": {
         "name": "Nasdaq 100",
         "etf": "QQQ",
-        "value": -4.443263123414287,
+        "value": -4.497017664859526,
         "status": "below",
-        "price": 26910.59765625,
-        "ma": 28161.905205078125,
+        "price": 26895.38671875,
+        "ma": 28161.829150390626,
         "as_of": "2026-12-04"
       }
     }
@@ -13266,7 +13266,7 @@
       19.26,
       18.38,
       18.46,
-      20.21
+      21.67
     ],
     "fng": [
       68.0,
@@ -17273,7 +17273,7 @@
       32.46,
       43.2,
       41.94,
-      40.23
+      39.83
     ],
     "breadth": [
       91.87,
@@ -21280,7 +21280,7 @@
       61.24,
       62.05,
       63.05,
-      64.06
+      62.45
     ],
     "wma": [
       18.82,
@@ -29294,7 +29294,7 @@
       7404.2,
       7401.26,
       7405.98,
-      7317.98
+      7297.07
     ],
     "ndx": [
       2254.23,
@@ -33301,7 +33301,7 @@
       27523.77,
       27367.56,
       27610.99,
-      26910.6
+      26895.39
     ],
     "spx_d200": [
       10.91,
@@ -37308,7 +37308,7 @@
       0.61,
       0.53,
       0.56,
-      -0.67
+      -0.95
     ],
     "ndx_d200": [
       14.04,
@@ -41315,7 +41315,7 @@
       -2.14,
       -2.74,
       -1.92,
-      -4.44
+      -4.5
     ],
     "pts_vix": [
       0,
