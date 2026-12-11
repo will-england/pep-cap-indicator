@@ -2,6 +2,11 @@ name: Update Pep Signal
 
 on:
   schedule:
+    # Intraday refreshes, weekdays only. Both times fall inside market hours year-round:
+    # 15:00 UTC = 10:00am ET (winter) / 11:00am ET (summer) - morning session
+    - cron: "0 15 * * 1-5"
+    # 18:30 UTC = 1:30pm ET (winter) / 2:30pm ET (summer) - afternoon session
+    - cron: "30 18 * * 1-5"
     # 21:30 UTC on weekdays = 4:30pm ET (winter) / 5:30pm ET (summer), after the close
     - cron: "30 21 * * 1-5"
   workflow_dispatch: # "Run workflow" button in the Actions tab

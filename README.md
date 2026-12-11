@@ -85,7 +85,7 @@ For example: `https://will-england.github.io/pep-cap-indicator/?range=All&stats=
 ## How it runs (GitHub Pages + Actions)
 
 `.github/workflows/update.yml` has two jobs:
-1. **build**: runs every **weekday at 21:30 UTC** (4:30pm ET in winter, 5:30pm ET in summer), on **every push to `main`**, and on demand.
+1. **build**: runs **three times every weekday**: **15:00 UTC** (10am ET in winter, 11am ET in summer) and **18:30 UTC** (1:30pm ET in winter, 2:30pm ET in summer) during the market session, plus **21:30 UTC** (4:30pm ET in winter, 5:30pm ET in summer) after the close. It also runs on **every push to `main`**, and on demand.
    - Runs `update.py` to fetch, score and write the data files.
    - Commits the refreshed data back to `main` as `github-actions[bot]`.
    - Packages `site/` for Pages.
