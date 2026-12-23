@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T23:25+00:00",
+  "generated_at": "2026-12-23T01:37+00:00",
   "total": 2,
   "max_total": 12,
   "tier": {
@@ -89,9 +89,9 @@
       ]
     },
     "breadth": {
-      "value": 55.60000000000001,
+      "value": 54.400000000000006,
       "points": 0,
-      "as_of": "2026-12-22",
+      "as_of": "2026-12-21",
       "detail": "500 of 503 members counted",
       "label": "% of S&P 500 above 200-day MA",
       "blurb": "When most stocks are below trend, the selling is broad. 30% or less is washed out.",
@@ -934,15 +934,6 @@
       "sector": "Technology"
     },
     {
-      "ticker": "ABBV",
-      "price": 288.17,
-      "wma200": 185.21,
-      "dist_pct": 55.59,
-      "weeks": 730,
-      "status": "above",
-      "sector": "Health Care"
-    },
-    {
       "ticker": "RTX",
       "price": 206.84,
       "wma200": 132.87,
@@ -950,6 +941,15 @@
       "weeks": 1044,
       "status": "above",
       "sector": "Industrials"
+    },
+    {
+      "ticker": "ABBV",
+      "price": 287.33,
+      "wma200": 184.45,
+      "dist_pct": 55.78,
+      "weeks": 729,
+      "status": "above",
+      "sector": "Health Care"
     },
     {
       "ticker": "TSM",
@@ -21340,7 +21340,7 @@
       50.2,
       53.2,
       54.4,
-      55.6
+      54.4
     ],
     "wma": [
       18.82,
@@ -25358,8 +25358,8 @@
       19.82,
       19.82,
       19.82,
-      18.92,
-      18.92
+      19.09,
+      19.09
     ],
     "spx": [
       1271.87,
