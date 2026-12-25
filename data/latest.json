@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T01:37+00:00",
+  "generated_at": "2026-12-25T20:29+00:00",
   "total": 1,
   "max_total": 12,
   "tier": {
@@ -89,9 +89,9 @@
       ]
     },
     "breadth": {
-      "value": 57.8,
+      "value": 60.0,
       "points": 0,
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-24",
       "detail": "500 of 503 members counted",
       "label": "% of S&P 500 above 200-day MA",
       "blurb": "When most stocks are below trend, the selling is broad. 30% or less is washed out.",
@@ -817,15 +817,6 @@
       "sector": "Communication Services"
     },
     {
-      "ticker": "PM",
-      "price": 184.37,
-      "wma200": 130.3,
-      "dist_pct": 41.5,
-      "weeks": 980,
-      "status": "above",
-      "sector": "Consumer Staples"
-    },
-    {
       "ticker": "KO",
       "price": 94.07,
       "wma200": 66.18,
@@ -842,6 +833,15 @@
       "weeks": 283,
       "status": "above",
       "sector": "Financials"
+    },
+    {
+      "ticker": "PM",
+      "price": 184.37,
+      "wma200": 129.17,
+      "dist_pct": 42.73,
+      "weeks": 980,
+      "status": "above",
+      "sector": "Consumer Staples"
     },
     {
       "ticker": "C",
@@ -918,8 +918,8 @@
     {
       "ticker": "VAC",
       "price": 124.74,
-      "wma200": 82.65,
-      "dist_pct": 50.92,
+      "wma200": 82.1,
+      "dist_pct": 51.93,
       "weeks": 790,
       "status": "above",
       "sector": "Consumer Discretionary"
@@ -1238,10 +1238,10 @@
       "ndx": {
         "name": "Nasdaq 100",
         "etf": "QQQ",
-        "value": -1.0430602489167384,
+        "value": -1.0430671165902794,
         "status": "below",
-        "price": 28003.51171875,
-        "ma": 28298.68404296875,
+        "price": 28003.509765625,
+        "ma": 28298.684033203124,
         "as_of": "2026-12-24"
       }
     }
@@ -21350,7 +21350,7 @@
       54.8,
       56.0,
       57.8,
-      57.8
+      60.0
     ],
     "wma": [
       18.82,
