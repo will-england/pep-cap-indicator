@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T20:29+00:00",
+  "generated_at": "2026-12-25T23:06+00:00",
   "total": 1,
   "max_total": 12,
   "tier": {
@@ -838,7 +838,7 @@
       "ticker": "PM",
       "price": 184.37,
       "wma200": 129.17,
-      "dist_pct": 42.73,
+      "dist_pct": 42.74,
       "weeks": 980,
       "status": "above",
       "sector": "Consumer Staples"
