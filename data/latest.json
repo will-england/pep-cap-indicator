@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T02:01+00:00",
+  "generated_at": "2027-01-01T21:39+00:00",
   "total": 2,
   "max_total": 12,
   "tier": {
@@ -65,12 +65,12 @@
       }
     },
     "fear_greed": {
-      "value": 40.7714285714286,
+      "value": 40.6857142857143,
       "points": 1,
       "rating": "fear",
       "stale": false,
-      "as_of": "2026-12-31",
-      "detail": "Fear \u00b7 1w ago 52 \u00b7 1m ago 30",
+      "as_of": "2027-01-01",
+      "detail": "Fear \u00b7 1w ago 52 \u00b7 1m ago 32",
       "label": "CNN Fear & Greed",
       "blurb": "Be greedy when others are fearful. Extreme fear is below 25.",
       "levels": [
@@ -89,9 +89,9 @@
       ]
     },
     "breadth": {
-      "value": 56.39999999999999,
+      "value": 52.6,
       "points": 0,
-      "as_of": "2026-12-30",
+      "as_of": "2026-12-31",
       "detail": "500 of 503 members counted",
       "label": "% of S&P 500 above 200-day MA",
       "blurb": "When most stocks are below trend, the selling is broad. 30% or less is washed out.",
@@ -252,8 +252,8 @@
     {
       "ticker": "SYK",
       "price": 289.61,
-      "wma200": 329.23,
-      "dist_pct": -12.03,
+      "wma200": 328.2,
+      "dist_pct": -11.76,
       "weeks": 1045,
       "status": "below",
       "sector": "Health Care"
@@ -306,8 +306,8 @@
     {
       "ticker": "MDLZ",
       "price": 62.79,
-      "wma200": 62.22,
-      "dist_pct": 0.92,
+      "wma200": 61.71,
+      "dist_pct": 1.75,
       "weeks": 1045,
       "status": "at",
       "sector": "Consumer Staples"
@@ -387,8 +387,8 @@
     {
       "ticker": "O",
       "price": 57.68,
-      "wma200": 52.56,
-      "dist_pct": 9.73,
+      "wma200": 52.32,
+      "dist_pct": 10.24,
       "weeks": 1045,
       "status": "above",
       "sector": "Real Estate"
@@ -747,8 +747,8 @@
     {
       "ticker": "DE",
       "price": 615.51,
-      "wma200": 462.32,
-      "dist_pct": 33.13,
+      "wma200": 461.08,
+      "dist_pct": 33.49,
       "weeks": 1045,
       "status": "above",
       "sector": "Industrials"
@@ -1238,10 +1238,10 @@
       "ndx": {
         "name": "Nasdaq 100",
         "etf": "QQQ",
-        "value": -3.861403172407174,
+        "value": -3.8614100263398288,
         "status": "below",
-        "price": 27264.361328125,
-        "ma": 28359.433388671874,
+        "price": 27264.359375,
+        "ma": 28359.43337890625,
         "as_of": "2026-12-31"
       }
     }
@@ -17345,7 +17345,7 @@
       50.71,
       51.26,
       47.23,
-      40.77
+      40.69
     ],
     "breadth": [
       91.85,
@@ -21370,7 +21370,7 @@
       61.0,
       59.8,
       56.4,
-      56.4
+      52.6
     ],
     "wma": [
       18.82,
